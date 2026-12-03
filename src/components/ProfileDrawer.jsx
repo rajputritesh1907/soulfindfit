@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { X, Heart, Sparkles, LogOut, Lock } from 'lucide-react';
 import { ProfileDrawerSkeleton } from './Skeletons.jsx';
+import { resolveAssetUrl } from '../lib/api.js';
 
 export function ProfileDrawer({
   open,
@@ -165,7 +166,7 @@ export function ProfileDrawer({
                       className="flex min-w-0 flex-1 items-center gap-3 text-left"
                     >
                       <img
-                        src={look.imageUrl}
+                        src={resolveAssetUrl(look.imageUrl)}
                         alt={look.title}
                         className="h-16 w-14 shrink-0 rounded-xl object-cover"
                       />

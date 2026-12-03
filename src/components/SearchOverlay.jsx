@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Search, X, ArrowUpRight } from 'lucide-react';
-import { api } from '../lib/api.js';
+import { api, resolveAssetUrl } from '../lib/api.js';
 
 export function SearchOverlay({ open, styles = [], onClose, onSelectQuery, onInspectLook, onSelectStyle }) {
   const [query, setQuery] = useState('');
@@ -147,7 +147,7 @@ export function SearchOverlay({ open, styles = [], onClose, onSelectQuery, onIns
                     className="flex w-full items-center gap-4 py-3 text-left transition-colors hover:bg-[#FFFDF2]/70 rounded-xl px-2"
                   >
                     <img
-                      src={look.imageUrl}
+                      src={resolveAssetUrl(look.imageUrl)}
                       alt={look.title}
                       className="h-14 w-12 shrink-0 rounded-xl object-cover"
                     />

@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { StyleCardSkeleton } from './Skeletons.jsx';
+import { resolveAssetUrl } from '../lib/api.js';
 
 export function StyleDiscoverySection({
   styles = [],
@@ -51,7 +52,7 @@ export function StyleDiscoverySection({
                     aria-label={`Filter looks by ${style.name}`}
                   >
                     <img
-                      src={style.imageUrl}
+                      src={resolveAssetUrl(style.imageUrl)}
                       alt={`${style.name} fashion aesthetic`}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

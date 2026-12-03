@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Heart, X, ExternalLink } from 'lucide-react';
 import { WebsiteLogoBadge } from './WebsiteLogoBadge.jsx';
+import { resolveAssetUrl } from '../lib/api.js';
 
 export function LookDetailModal({ look, isSaved, onClose, onToggleSave, onFilterStyle }) {
   useEffect(() => {
@@ -28,7 +29,7 @@ export function LookDetailModal({ look, isSaved, onClose, onToggleSave, onFilter
       >
         <div className="md:col-span-6 bg-[#F4ECC5]">
           <img
-            src={look.imageUrl}
+            src={resolveAssetUrl(look.imageUrl)}
             alt={look.title}
             className="h-full max-h-[540px] w-full object-cover"
           />
@@ -169,7 +170,7 @@ export function StyleGuideModal({ style, onClose, onSelectStyle }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="md:col-span-5 bg-[#F4ECC5]">
-          <img src={style.imageUrl} alt={style.name} className="h-full w-full object-cover" />
+          <img src={resolveAssetUrl(style.imageUrl)} alt={style.name} className="h-full w-full object-cover" />
         </div>
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10 md:col-span-7 space-y-6">
           <div className="space-y-4">

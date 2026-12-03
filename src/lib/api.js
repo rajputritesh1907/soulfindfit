@@ -1,4 +1,13 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+export const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+/** Resolve backend-relative upload paths against VITE_API_URL when configured. */
+export function resolveAssetUrl(url) {
+  if (!url || typeof url !== 'string') return url;
+  if (url.startsWith('/uploads/')) {
+    return API_BASE ? `${API_BASE}${url}` : url;
+  }
+  return url;
+}
 
 const SESSION_STORAGE_KEY = 'soulfindfit_session_id';
 const TOKEN_STORAGE_KEY = 'soulfindfit_auth_token';

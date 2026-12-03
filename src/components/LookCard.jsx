@@ -1,4 +1,5 @@
 import { Heart } from 'lucide-react';
+import { resolveAssetUrl } from '../lib/api.js';
 
 export function LookCard({
   look,
@@ -22,7 +23,7 @@ export function LookCard({
           aria-label={`Inspect ${look.title}`}
         >
           <img
-            src={look.imageUrl}
+            src={resolveAssetUrl(look.imageUrl)}
             alt={`${look.title} — ${look.styleCategory} outfit`}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"

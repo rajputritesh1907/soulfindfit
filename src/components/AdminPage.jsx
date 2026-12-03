@@ -17,7 +17,7 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react';
-import { api, getAdminToken, setAdminToken } from '../lib/api.js';
+import { api, getAdminToken, setAdminToken, resolveAssetUrl } from '../lib/api.js';
 import { Logo } from './Logo.jsx';
 import { WebsiteLogoBadge } from './WebsiteLogoBadge.jsx';
 import { AdminDashboardSkeleton } from './Skeletons.jsx';
@@ -715,7 +715,7 @@ export function AdminPage({ onBackToStore }) {
               >
                 <div className="flex gap-4 p-5">
                   <img
-                    src={look.imageUrl}
+                    src={resolveAssetUrl(look.imageUrl)}
                     alt={look.title}
                     className="h-32 w-24 shrink-0 rounded-2xl object-cover bg-[#F4ECC5]"
                   />
@@ -819,7 +819,7 @@ export function AdminPage({ onBackToStore }) {
                   className="flex flex-col overflow-hidden rounded-3xl border border-[#080808]/10 bg-[#FFFDF2]"
                 >
                   <div className="relative aspect-[4/3] bg-[#F4ECC5]">
-                    <img src={style.imageUrl} alt={style.name} className="h-full w-full object-cover" />
+                    <img src={resolveAssetUrl(style.imageUrl)} alt={style.name} className="h-full w-full object-cover" />
                     <span className="absolute top-3 left-3 rounded-full bg-[#080808]/85 px-2.5 py-0.5 text-[10px] font-medium text-[#FFF9D9]">
                       #{style.featuredOrder ?? index + 1}
                     </span>
@@ -1061,7 +1061,7 @@ export function AdminPage({ onBackToStore }) {
                 </label>
                 <div className="flex flex-col gap-3 rounded-2xl border border-[#080808]/15 bg-[#FFFDF2] p-4 sm:flex-row sm:items-center">
                   <img
-                    src={lookForm.imageUrl}
+                    src={resolveAssetUrl(lookForm.imageUrl)}
                     alt="Preview"
                     className="h-24 w-20 shrink-0 rounded-xl object-cover bg-[#F4ECC5] border border-[#080808]/10"
                   />
@@ -1275,7 +1275,7 @@ export function AdminPage({ onBackToStore }) {
                 <label className="text-xs font-medium uppercase tracking-[0.14em]">Cover Image</label>
                 <div className="flex flex-col gap-3 rounded-2xl border border-[#080808]/15 bg-[#FFFDF2] p-4 sm:flex-row sm:items-center">
                   <img
-                    src={styleForm.imageUrl}
+                    src={resolveAssetUrl(styleForm.imageUrl)}
                     alt="Card preview"
                     className="h-24 w-20 shrink-0 rounded-xl object-cover bg-[#F4ECC5] border border-[#080808]/10"
                   />
@@ -1410,7 +1410,7 @@ export function AdminPage({ onBackToStore }) {
             <div className="flex items-center gap-3.5 rounded-2xl border border-[#080808]/10 bg-[#FFFDF2] p-3">
               {deleteTarget.item.imageUrl && (
                 <img
-                  src={deleteTarget.item.imageUrl}
+                  src={resolveAssetUrl(deleteTarget.item.imageUrl)}
                   alt={deleteTarget.item.title || deleteTarget.item.name}
                   className="h-14 w-12 shrink-0 rounded-xl object-cover bg-[#F4ECC5]"
                 />
